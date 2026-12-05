@@ -1,0 +1,6 @@
+{
+  "products": [
+    { "id": "phong-blindbox", "name": "Phỗng Trên Bản — Hộp ngẫu nhiên", "desc": "01 phỗng đất ngẫu nhiên + 01 thẻ giới thiệu.", "price": 50000, "image": "", "tone": "red" }
+  ],
+  "combos": []
+}
