@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: pieu-luu-ky
+    runtime: node
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: ADMIN_KEY
+        generateValue: true
+      - key: SHEET_WEBHOOK_URL
+        sync: false
+      - key: SHEET_SECRET
+        sync: false
