@@ -149,7 +149,7 @@ footer a{color:var(--yellow)}
 
 .zone,.zone *{text-align:left}.zone small{display:inline}.zh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}.tm{background:var(--yellow);color:var(--red);border-radius:999px;padding:1px 12px;font-weight:700;font-size:.9rem;white-space:nowrap}
 .sched{list-style:none;margin:0;padding:0}.sched>li{display:flex;gap:16px;padding:10px 0;border-bottom:1px dashed rgba(179,20,28,.35)}.sched>li>b{flex:none;width:118px;color:var(--teal-dk)}.sched>li>div{flex:1}
-.sched>li.end{border:0;border-top:2px solid var(--red);margin-top:4px;padding-top:14px;font-weight:700}
+.sched>li.end{border:0;border-top:2px solid var(--red);margin-top:4px;padding-top:14px}
 .subs{list-style:none;margin:8px 0 0;padding:2px 0 2px 14px;border-left:3px solid var(--teal);font-style:italic;color:var(--teal-dk)}.subs li{display:flex;gap:12px;padding:3px 0}.subs b{flex:none;width:104px}
 .perks,.perks li{text-align:left}
 
