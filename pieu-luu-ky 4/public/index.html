@@ -56,21 +56,21 @@
     <h3 class="chip">Các phiên bản</h3>
     <div class="versions">
       <article class="ver">
-        <div class="art tone-teal">Nàng Ban</div>
+        <div class="art"><img src="assets/nang-ban.jpg" alt="Phỗng Nàng Ban, mặt trước và mặt sau" loading="lazy"></div>
         <div class="body">
           <h4>Nàng Ban</h4><span class="tag">Phiên bản thường</span>
           <p>Hình tượng người con gái Thái Trắng dịu dàng trong tà áo cóm truyền thống, lấy cảm hứng từ vẻ đẹp thuần khiết của hoa ban Tây Bắc.</p>
         </div>
       </article>
       <article class="ver">
-        <div class="art tone-orange">Chàng Pí</div>
+        <div class="art"><img src="assets/chang-pi.jpg" alt="Phỗng Chàng Pí, mặt trước và mặt sau" loading="lazy"></div>
         <div class="body">
           <h4>Chàng Pí</h4><span class="tag">Phiên bản thường</span>
           <p>Hình tượng chàng trai Thái trong bộ áo cánh chàm truyền thống, cùng cây sáo pí gắn liền với đời sống âm nhạc của đồng bào.</p>
         </div>
       </article>
       <article class="ver special">
-        <div class="art tone-red">Ẩn sắc</div>
+        <div class="art"><img src="assets/an-sac.jpg" alt="Phiên bản đặc biệt Ẩn sắc, hình bí mật" loading="lazy"></div>
         <div class="body">
           <h4>Ẩn sắc</h4><span class="tag hot">Phiên bản đặc biệt</span>
           <p>Ẩn mình giữa những tạo hình quen thuộc là một phiên bản bí mật với hình tượng và những biểu trưng văn hóa đặc trưng, mang đậm dấu ấn riêng của bộ sưu tập. Được giữ kín như một món quà bất ngờ, phiên bản này hứa hẹn sẽ trở thành mảnh ghép thú vị dành cho những ai may mắn khám phá được.</p>
@@ -79,6 +79,7 @@
     </div>
 
     <div class="buy-grid">
+      <div class="side">
       <div class="card info">
         <h3>Thông tin sản phẩm</h3>
         <p>Mỗi sản phẩm Phỗng Trên Bản bao gồm:</p>
@@ -88,17 +89,32 @@
         </ul>
       </div>
 
+      <div id="bank" class="card bank">
+        <h3>Thông tin chuyển khoản</h3>
+        <div class="pay-grid">
+          <img id="qrImg" src="assets/qr.jpg" alt="Mã QR chuyển khoản">
+          <dl>
+            <div><dt>Ngân hàng</dt><dd id="bankName"></dd></div>
+            <div><dt>Số tài khoản</dt><dd id="bankAcc"></dd></div>
+            <div><dt>Chủ tài khoản</dt><dd id="bankOwner"></dd></div>
+            <div><dt>Nội dung</dt><dd>Họ tên + SĐT đăng ký</dd></div>
+          </dl>
+        </div>
+        <p class="small">Số tiền chuyển khoản bằng <b>Tổng thanh toán</b> ở ô Đăng ký mua. Nội dung ghi họ tên và số điện thoại bạn dùng để đăng ký (ví dụ: Nguyen Van A 0912345678) để Ban Tổ Chức đối soát đơn của bạn.</p>
+      </div>
+      </div>
+
       <div id="order" class="card order">
         <h3>Đăng ký mua</h3>
         <div class="buy">
-          <div><b>Hộp ngẫu nhiên</b><br><span class="price" id="unitPrice">50.000 ₫</span></div>
+          <div><b>Hộp ngẫu nhiên</b><br><span class="price" id="unitPrice">55.000 ₫</span></div>
           <div class="qty">
             <button type="button" class="step" id="dec" aria-label="Giảm số lượng">−</button>
             <b id="qty">1</b>
             <button type="button" class="step" id="inc" aria-label="Tăng số lượng">+</button>
           </div>
         </div>
-        <p class="sum">Tổng thanh toán: <b id="total">50.000 ₫</b></p>
+        <p class="sum">Tổng thanh toán: <b id="total">55.000 ₫</b></p>
 
         <form id="orderForm" novalidate>
           <label>Họ và tên<input name="name" autocomplete="name"></label>
@@ -106,26 +122,20 @@
           <label>Gmail nhận email xác nhận<input name="email" type="email" inputmode="email" autocomplete="email" placeholder="ten@gmail.com"></label>
           <label>Địa chỉ nhận hàng<input name="address" autocomplete="street-address"></label>
           <label>Ghi chú<textarea name="note" rows="2"></textarea></label>
+          <label>Biên lai chuyển khoản<input type="file" id="receiptFile" accept="image/*"></label>
+          <img id="receiptPreview" alt="Xem trước biên lai" hidden>
           <label class="check"><input type="checkbox" id="agree"><span>Tôi hiểu đây là hộp ngẫu nhiên: phiên bản nhận được không thể chọn trước. Thông tin cá nhân của tôi là đúng.</span></label>
           <p id="formError" class="error" role="alert"></p>
           <button class="btn big" id="submitBtn" type="submit">Đăng ký mua</button>
-          <p class="small">Sau khi đăng ký, chúng mình sẽ gửi email xác nhận về Gmail của bạn.</p>
+          <p class="small">Sau khi đăng ký, chúng mình sẽ gửi thông tin xác nhận mua hàng về Gmail của bạn.</p>
         </form>
 
         <div id="payBox" class="paybox" hidden>
           <h4>Đơn <span id="payCode"></span> đã được tạo</h4>
           <p id="mailNote"></p>
-          <div class="pay-grid">
-            <img id="qrImg" src="assets/qr.jpg" alt="Mã QR chuyển khoản">
-            <dl>
-              <dt>Ngân hàng</dt><dd id="bankName"></dd>
-              <dt>Số tài khoản</dt><dd id="bankAcc"></dd>
-              <dt>Chủ tài khoản</dt><dd id="bankOwner"></dd>
-              <dt>Số tiền</dt><dd id="payAmount"></dd>
-              <dt>Nội dung</dt><dd id="payNote"></dd>
-            </dl>
-          </div>
-          <p>Vui lòng chuyển khoản đúng số tiền và nội dung để Ban Tổ Chức đối soát đơn của bạn.</p>
+          <p id="receiptMsg" class="error ok" role="alert"></p>
+          <button type="button" class="btn" id="receiptBtn" hidden>Gửi biên lai</button>
+          <p>Nếu bạn chưa chuyển khoản, hãy chuyển theo ô <b>Thông tin chuyển khoản</b> (nội dung: họ tên + số điện thoại đã đăng ký) để Ban Tổ Chức đối soát đơn của bạn.</p>
           <p class="care">Nếu có thắc mắc gì về đơn hàng, bạn vui lòng nhắn tin qua <a id="fanpageLink" href="https://www.facebook.com/PieuLuuKy" target="_blank" rel="noopener">fanpage</a> để chúng mình hỗ trợ nha! 💌</p>
         </div>
       </div>
@@ -135,9 +145,41 @@
 
 <!-- TAB 3 -->
 <section id="su-kien" class="panel event" hidden>
-  <div class="wrap">
-    <h2 class="chip">Sự kiện</h2>
-    <p class="card pending">Thông tin sự kiện sẽ sớm được công bố. Hãy theo dõi Piêu Lưu Ký trên <a href="https://www.tiktok.com/@pieuluukyy" target="_blank" rel="noopener">TikTok</a> và <a href="https://www.facebook.com/PieuLuuKy" target="_blank" rel="noopener">Facebook</a> để không bỏ lỡ.</p>
+  <div class="wrap ev">
+    <h2 class="chip">TRIỂN LÃM TƯƠNG TÁC “PIÊU LƯU KÝ”</h2>
+    <div class="ev-top">
+      <img src="assets/poster.jpg" alt="Poster triển lãm Piêu Lưu Ký, 12/12/2026, Bảo tàng Hà Nội">
+      <div class="card">
+        <h3>Giới thiệu</h3>
+        <p>Là hoạt động tiếp nối dự án truyền thông cùng tên, triển lãm tương tác “Piêu Lưu Ký” diễn ra vào ngày 12/12/2026 tại Trung tâm Điều phối các Hoạt động sáng tạo Hà Nội, Bảo tàng Hà Nội. Tại đây, công chúng sẽ được khám phá văn hóa dân tộc Thái qua nhiều khía cạnh của đời sống, từ sinh hoạt thường ngày, tín ngưỡng đến phong tục và các loại hình nghệ thuật truyền thống.</p>
+        <p>📍 <b>Thời gian:</b> 09h00 đến 16h00, thứ Bảy, ngày 12/12/2026</p>
+        <p>📍 <b>Địa điểm:</b> Trung tâm Điều phối các hoạt động sáng tạo Hà Nội (Bảo tàng Hà Nội, đường Phạm Hùng, Hà Nội)</p>
+      </div>
+    </div>
+    <div class="card"><h3>Sơ đồ sự kiện</h3><img src="assets/so-do.jpg" alt="Sơ đồ sự kiện với 9 khu vực" loading="lazy"></div>
+    <div><h3 class="ev-h">Các khu vực triển lãm</h3><div class="zones"><div class="card zone"><div class="zh"><small>KHU VỰC 1</small><span class="tm">⏰ 09:00 - 16:00</span></div><b>CHECK-IN</b><p>Bàn check-in, đăng ký, giới thiệu hành trình</p></div><div class="card zone"><div class="zh"><small>KHU VỰC 2</small><span class="tm">⏰ 10:00 - 16:00</span></div><b>PHOTOBOOTH</b><p>Góc chụp ảnh lưu niệm</p></div><div class="card zone wide"><div class="zh"><small>KHU VỰC 3</small><span class="tm">⏰ 10:00 - 16:00</span></div><b>TRIỂN LÃM “THEO DẤU PIÊU”</b><p>Chương 1: Bản sắc văn hóa dân tộc Thái<br>Chương 2: Đời sống sinh hoạt<br>Chương 3: Đời sống tinh thần<br>Chương 4: Tiếp nối văn hóa trong đời sống hiện đại</p></div><div class="card zone"><div class="zh"><small>KHU VỰC 4</small><span class="tm">⏰ 10:00 - 16:00</span></div><b>WORKSHOP “ĐAN SẮC PIÊU”</b><p>Workshop làm móc treo điện thoại theo chủ đề dân tộc Thái</p></div><div class="card zone"><div class="zh"><small>KHU VỰC 5</small><span class="tm">⏰ 10:00 - 13:00</span></div><b>MÂM CƠM BẢN</b><p>Trải nghiệm hương vị và món ăn truyền thống dân tộc Thái</p></div><div class="card zone"><div class="zh"><small>KHU VỰC 6</small><span class="tm">⏰ 10:00 - 16:00</span></div><b>PHỖNG TRÊN BẢN</b><p>Gian trưng bày và mở bán Bộ sưu tập Phỗng với tạo hình dân tộc Thái</p></div><div class="card zone"><div class="zh"><small>KHU VỰC 7</small><span class="tm">⏰ 10:00 - 11:00</span></div><b>CHƠI CÙNG PIÊU</b><p>Nhảy sạp giao lưu cộng đồng</p></div><div class="card zone"><div class="zh"><small>KHU VỰC 8</small><span class="tm">⏰ 09:00 - 09:45</span></div><b>SÂN KHẤU</b><p>Khai mạc triển lãm “Piêu Lưu Ký”</p></div><div class="card zone"><div class="zh"><small>KHU VỰC 9</small><span class="tm">⏰ 09:00 - 16:00</span></div><b>BOOTH NTT</b></div></div></div>
+    <div><h3 class="ev-h">Hoạt động nổi bật</h3><div class="gal"><img src="assets/trien-lam.jpg" alt="Khu trưng bày triển lãm Theo Dấu Piêu" loading="lazy"><img src="assets/phong-tren-ban.jpg" alt="Phỗng Trên Bản" loading="lazy"><img src="assets/workshop.jpg" alt="Workshop Đan Sắc Piêu" loading="lazy"><img src="assets/mam-com-ban.jpg" alt="Mâm Cơm Bản" loading="lazy"><img src="assets/nhay-sap.jpg" alt="Chơi Cùng Piêu: nhảy sạp" loading="lazy"><img src="assets/photobooth.jpg" alt="Photobooth" loading="lazy"></div></div>
+    <div class="card"><h3>Lịch trình sự kiện</h3><ul class="sched"><li><b>08:30 - 09:00</b><div>Đón tiếp khách mời</div></li><li><b>09:00 - 09:45</b><div>Khai mạc sự kiện</div></li><li><b>10:00 - 16:00</b><div>Tham quan và trải nghiệm các hoạt động tương tác<ul class="subs"><li><b>10:00 - 11:00</b><span>Trải nghiệm nhảy sạp giao lưu cộng đồng</span></li><li><b>10:00 - 13:00</b><span>Trải nghiệm ẩm thực dân tộc Thái</span></li></ul></div></li><li class="end"><b>16:00</b><div>Kết thúc sự kiện</div></li></ul></div>
+    <div><h3 class="ev-h">Đặc quyền khi tham gia triển lãm</h3>
+      <div class="priv"><img src="assets/dac-quyen.jpg" alt="Đặc quyền khi tham gia triển lãm Piêu Lưu Ký: photobooth và ẩm thực" loading="lazy"><img src="assets/qua-xinh.jpg" alt="Đi triển lãm mang về nhiều quà xinh: voucher, móc khóa, tạp chí" loading="lazy"></div>
+      <ul class="card perks"><li>📸 Lưu giữ kỷ niệm bằng photobooth</li><li>🍲 Thưởng thức muôn vị Thái ở khu ẩm thực (10:00 - 13:00)</li><li>🎁 Mang về nhiều quà xinh: voucher, móc khóa, tạp chí</li></ul></div>
+    <div class="card pr"><h3>Thông cáo báo chí</h3>
+      <p>Để những giá trị ý nghĩa của triển lãm có sức lan tỏa sâu rộng hơn trong cộng đồng, Ban Tổ chức trân trọng gửi tới các cơ quan báo chí cùng các đơn vị truyền thông bản thông cáo chính thức về sự kiện, đồng thời kính mời Quý đơn vị hỗ trợ đưa tin và đồng hành cùng chương trình. Sự đồng hành của Quý đơn vị sẽ là cầu nối quan trọng giúp những nét đẹp văn hóa truyền thống của dân tộc Thái hiện diện gần gũi hơn trong đời sống đương đại, từ đó khơi dậy tình yêu và ý thức gìn giữ di sản trong thế hệ trẻ.</p>
+      <details><summary>Xem toàn văn thông cáo báo chí</summary>
+        <h4>Về việc tổ chức triển lãm tương tác “Piêu Lưu Ký”</h4>
+        <p class="date"><i>Hà Nội, ngày 09 tháng 12 năm 2026</i></p>
+        <p><b>Vào ngày 12/12/2026, triển lãm tương tác “Piêu Lưu Ký” do nhóm sinh viên lớp Truyền thông Đại chúng K44A1, Học viện Báo chí và Tuyên truyền tổ chức sẽ diễn ra tại Trung tâm Điều phối các hoạt động sáng tạo Hà Nội (trong khuôn viên Bảo tàng Hà Nội), dự kiến đón tiếp 150 - 200 lượt khách tham quan.</b></p>
+        <p>Khởi động từ tháng 10/2026, dự án “Piêu Lưu Ký” hướng đến giới thiệu bản sắc văn hóa dân tộc Thái tới công chúng thông qua các hình thức truyền thông hiện đại. Dự án có sự bảo trợ chuyên môn của Sở Văn hóa, Thể thao và Du lịch tỉnh Lai Châu cùng Nghệ nhân Ưu tú Lò Văn Sơi, với mong muốn đưa những câu chuyện về đời sống, phong tục và tín ngưỡng của người Thái đến gần hơn với thế hệ trẻ.</p>
+        <p>Tiếp nối chuỗi hoạt động trực tuyến hưởng ứng Ngày Di sản Văn hóa Việt Nam (23/11) và Ngày Văn hóa Việt Nam (24/11), <b>triển lãm tương tác “Piêu Lưu Ký”</b> mở rộng hành trình tìm hiểu di sản từ không gian số sang hình thức trưng bày và tương tác trực tiếp. Lấy khăn Piêu làm hình tượng xuyên suốt, chương trình dẫn dắt người tham dự khám phá văn hóa Thái qua bốn chủ đề: nguồn cội, đời sống bản làng, các giá trị tinh thần và sự tiếp nối bản sắc trong đời sống hiện đại.</p>
+        <p><b>Thông tin cụ thể của chương trình:</b><br>• <b>Thời gian:</b> 09h00 - 16h00, thứ Bảy, ngày 12/12/2026.<br>• <b>Địa điểm:</b> Trung tâm Điều phối các hoạt động sáng tạo Hà Nội (Địa chỉ: Bảo tàng Hà Nội, đường Phạm Hùng, Hà Nội).</p>
+        <p>Trong khuôn khổ triển lãm, khách tham quan có thể tìm hiểu những nét đặc sắc trong văn hóa dân tộc Thái tại không gian trưng bày “Theo Dấu Piêu”; tham gia workshop thủ công “Đan Sắc Piêu” và thưởng thức ẩm thực truyền thống tại “Mâm Cơm Bản”. Bên cạnh đó, hoạt động “Chơi Cùng Piêu” mang đến cơ hội giao lưu, hòa mình vào những điệu nhảy sạp cùng cộng đồng. Triển lãm còn giới thiệu bộ sưu tập phỗng đất “Phỗng Trên Bản” được phối hợp thực hiện độc quyền cùng nghệ nhân Phùng Đình Giáp và gửi tặng móc khóa “Dấu Piêu” tới khách tham quan như một món quà lưu niệm.</p>
+        <p>Để triển lãm được tổ chức thành công, Ban Tổ chức trân trọng kính mời các cơ quan báo chí, đơn vị truyền thông quan tâm, tham dự, ghi hình và đưa tin về chương trình. Sự đồng hành của Quý đơn vị sẽ góp phần lan tỏa những câu chuyện văn hóa đặc sắc của dân tộc Thái đến đông đảo công chúng trong nước, đồng thời ghi nhận nỗ lực của thế hệ trẻ trong hành trình đưa di sản đến gần hơn với đời sống hiện đại.</p>
+        <p><b>Trân trọng!</b></p>
+        <p><b>Thông tin chi tiết vui lòng liên hệ:</b><br>Trưởng đội Báo chí: Nguyễn Võ Thanh Thanh<br>Điện thoại: <a href="tel:0829699524">0829699524</a><br>Email: <a href="mailto:pieuluuky@gmail.com">pieuluuky@gmail.com</a><br>Fanpage: <a href="https://www.facebook.com/PieuLuuKy" target="_blank" rel="noopener">Piêu Lưu Ký</a></p>
+        <p class="sign"><b>TM. BAN TỔ CHỨC</b><br>Đại diện<br>Cao Thị Hoàng Yến</p>
+        <h4>Bản thông cáo gốc</h4>
+        <div class="orig"><img src="assets/thong-cao-1.jpg" alt="Thông cáo báo chí, trang 1" loading="lazy"><img src="assets/thong-cao-2.jpg" alt="Thông cáo báo chí, trang 2" loading="lazy"></div>
+      </details></div>
   </div>
 </section>
 </main>

@@ -14,7 +14,7 @@ const catalog = () => readJSON("products.json", { products: [], combos: [] });
 const config = () => readJSON("config.json", {});
 const readOrders = () => readJSON("orders.json", []);
 
-app.use(express.json());
+app.use(express.json({ limit: "5mb" }));
 app.use(express.static(path.join(__dirname, "public")));
 
 app.get("/api/catalog", (req, res) => res.json(catalog()));
@@ -77,10 +77,53 @@ app.post("/api/orders", async (req, res) => {
   res.json({ code, total, emailSent, email });
 });
 
+// Nhận biên lai chuyển khoản (ảnh JPEG base64) -> Google Drive qua Apps Script; không có Sheet thì lưu tạm trong data/receipts
+const hits = new Map();   // chống gửi dồn dập: tối đa 10 lần / 10 phút / IP
+app.post("/api/receipt", async (req, res) => {
+  const now = Date.now(), ip = req.ip;
+  const recent = (hits.get(ip) || []).filter(t => now - t < 600000);
+  if (recent.length >= 10) return res.status(429).json({ error: "Bạn gửi hơi nhiều lần, vui lòng thử lại sau ít phút." });
+  hits.set(ip, [...recent, now]);
+
+  const code = String((req.body || {}).code || "").trim().toUpperCase();
+  const image = (req.body || {}).image;
+  if (!/^PLK\d+$/.test(code)) return res.status(400).json({ error: "Mã đơn chưa đúng, ví dụ: PLK01." });
+  if (typeof image !== "string" || image.length < 100 || image.length > 4000000 || !image.startsWith("/9j/"))
+    return res.status(400).json({ error: "Ảnh biên lai không hợp lệ hoặc quá nặng." });
+
+  if (WEBHOOK) {
+    try {
+      const r = await fetch(WEBHOOK, {
+        method: "POST", headers: { "Content-Type": "application/json" }, signal: AbortSignal.timeout(25000),
+        body: JSON.stringify({ secret: SECRET, action: "receipt", code, image })
+      });
+      const j = await r.json();
+      if (j.error === "not_found") return res.status(404).json({ error: "Không tìm thấy mã đơn này, bạn kiểm tra lại giúp mình nhé." });
+      if (!j.ok) throw new Error(j.error || "lỗi không rõ");
+      return res.json({ ok: true });
+    } catch (e) {
+      console.error("Lỗi lưu biên lai:", e.message);
+      return res.status(502).json({ error: "Hệ thống đang bận, bạn thử gửi lại sau ít phút nhé." });
+    }
+  }
+  if (!readOrders().some(o => o.code === code)) return res.status(404).json({ error: "Không tìm thấy mã đơn này, bạn kiểm tra lại giúp mình nhé." });
+  try {
+    fs.mkdirSync(file("receipts"), { recursive: true });
+    fs.writeFileSync(file("receipts/" + code + "_" + now + ".jpg"), Buffer.from(image, "base64"));
+    res.json({ ok: true });
+  } catch (e) { console.error("Không lưu được biên lai:", e.message); res.status(500).json({ error: "Không lưu được biên lai, bạn thử lại nhé." }); }
+});
+
 // Xem đơn: /admin/orders?key=ADMIN_KEY
 app.get("/admin/orders", (req, res) => {
   if (req.query.key !== ADMIN_KEY) return res.status(401).send("Sai khóa quản trị.");
   res.json(readOrders().reverse());
+});
+
+app.use((err, req, res, next) => {   // ảnh/JSON quá lớn hoặc sai định dạng
+  if (err.type === "entity.too.large") return res.status(413).json({ error: "Ảnh quá nặng, bạn thử ảnh khác nhẹ hơn nhé." });
+  if (err.type === "entity.parse.failed") return res.status(400).json({ error: "Dữ liệu gửi lên không hợp lệ." });
+  next(err);
 });
 
 app.listen(PORT, () => console.log("Piêu Lưu Ký chạy ở cổng " + PORT));
