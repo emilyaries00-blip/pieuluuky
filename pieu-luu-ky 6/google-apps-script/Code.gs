@@ -98,7 +98,7 @@ function mailHtml(d, code) {
     <b>Địa chỉ nhận hàng:</b> ${esc(d.address)}<br><b>Số điện thoại:</b> ${esc(d.phone)}</p>
     <p><b>Thông tin chuyển khoản</b><br>
     Ngân hàng: ${esc(d.bank.name)}<br>Số tài khoản: ${esc(d.bank.account)}<br>Chủ tài khoản: ${esc(d.bank.owner)}<br>
-    Số tiền: ${money(d.total)}<br>Nội dung chuyển khoản: <b>${code}</b></p>
+    Số tiền: ${money(d.total)}<br>Nội dung chuyển khoản: <b>${esc(d.name)} ${esc(d.phone)}</b></p>
     <p>Nếu có thắc mắc gì về đơn hàng, bạn vui lòng nhắn tin qua <a href="${esc(d.fanpage)}">fanpage</a> để chúng mình hỗ trợ nha! 💌</p>
   </div>`;
 }

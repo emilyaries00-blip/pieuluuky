@@ -17,7 +17,9 @@ const readOrders = () => readJSON("orders.json", []);
 app.use(express.json({ limit: "5mb" }));
 app.use(express.static(path.join(__dirname, "public")));
 
-app.get("/api/catalog", (req, res) => res.json(catalog()));
+// Hết hàng: đặt biến SOLD_OUT=1 trên Render (hoặc "soldOut": true trong data/products.json)
+const soldOut = p => process.env.SOLD_OUT === "1" || p.soldOut === true;
+app.get("/api/catalog", (req, res) => { const c = catalog(); res.json({ ...c, products: c.products.map(p => ({ ...p, soldOut: soldOut(p) })) }); });
 app.get("/api/bank", (req, res) => { const c = config(); res.json({ ...c.bank, qr: c.qr, fanpage: c.fanpage }); });
 
 // Mã đơn dự phòng khi chưa nối Google Sheet: PLK01, PLK02, ...
@@ -43,6 +45,7 @@ app.post("/api/orders", async (req, res) => {
   const lines = [];
   for (const it of items) {
     const p = all.find(x => x.id === it.id);
+    if (p && soldOut(p)) return res.status(409).json({ error: "Hộp ngẫu nhiên đã hết hàng, cảm ơn bạn đã quan tâm!" });
     const qty = Math.floor(Number(it.qty));
     if (!p || !(qty > 0) || qty > 20) return res.status(400).json({ error: "Sản phẩm không hợp lệ." });
     total += p.price * qty; qtyAll += qty;

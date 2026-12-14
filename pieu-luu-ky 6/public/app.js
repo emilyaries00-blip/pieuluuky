@@ -22,7 +22,6 @@ function paint() {
   if (product) {
     $("#unitPrice").textContent = vnd(product.price);
     $("#total").textContent = vnd(product.price * qty);
-    if (!orderCode) $("#payAmount").textContent = vnd(product.price * qty);
   }
 }
 $("#inc").onclick = () => { qty = Math.min(20, qty + 1); paint(); };
@@ -33,7 +32,12 @@ fetch("/api/bank").then(r => r.json()).then(bank => {
   if (bank.qr) $("#qrImg").src = bank.qr;
   if (bank.fanpage) $("#fanpageLink").href = bank.fanpage;
 }).catch(() => {});
-fetch("/api/catalog").then(r => r.json()).then(c => { product = c.products[0]; paint(); });
+function markSoldOut() {
+  $("#soldBanner").hidden = false; $("#soldStamp").hidden = false; $("#order").classList.add("soldout");
+  $("#orderForm").querySelectorAll("input,textarea,button").forEach(x => x.disabled = true);
+  $("#inc").disabled = $("#dec").disabled = true; $("#submitBtn").textContent = "Hết hàng";
+}
+fetch("/api/catalog").then(r => r.json()).then(c => { product = c.products[0]; paint(); if (product && product.soldOut) markSoldOut(); });
 
 $("#orderForm").addEventListener("submit", async e => {
   e.preventDefault();
@@ -56,7 +60,6 @@ $("#orderForm").addEventListener("submit", async e => {
       ? `Chúng mình đã gửi email xác nhận tới ${d.email}. Nếu chưa thấy, bạn kiểm tra thêm mục Spam nhé.`
       : `Đơn của bạn đã được ghi nhận. Hãy lưu lại mã đơn ${d.code}; email xác nhận tới ${d.email} chưa gửi được, bạn nhắn fanpage để được hỗ trợ.`;
     orderCode = d.code;
-    $("#payAmount").textContent = vnd(d.total); $("#payNote").textContent = d.code;
     $("#payBox").hidden = false; $("#payBox").scrollIntoView({ behavior: "smooth" });
     afterOrder(d.code);
   } catch (x) { err.textContent = x.message; }
@@ -112,3 +115,4 @@ rBtn.addEventListener("click", async () => {
   catch (x) { say(x.message, false); }
   rBtn.disabled = false;
 });
+
